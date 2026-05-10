@@ -24,8 +24,14 @@ module.exports = async (
       process.env.JWT_SECRET
     );
 
-    req.user = decoded;
+req.user = decoded;
 
+if (!req.user || !req.user.id) {
+  return res.status(401).json({
+    success: false,
+    message: "Invalid token",
+  });
+}
     next();
   } catch (error) {
     res.status(401).json({
