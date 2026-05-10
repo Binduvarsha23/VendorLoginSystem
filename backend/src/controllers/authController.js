@@ -63,8 +63,8 @@ exports.verifyCustomerOtp = async (req, res) => {
       });
     }
 
-    if (user.otp !== otp) {
-      return res.status(400).json({
+if (String(user.otp) !== String(otp)){
+  return res.status(400).json({
         success: false,
         message: "Invalid OTP",
       });
@@ -177,12 +177,18 @@ exports.vendorLogin = async (req, res) => {
       { expiresIn: "7d" }
     );
 
-    res.status(200).json({
-      success: true,
-      token,
-      vendor,
-    });
-
+   res.status(200).json({
+  success: true,
+  message: "Vendor login successful",
+  token,
+  user: {
+    _id: vendor._id,
+    fullName: vendor.fullName,
+    email: vendor.email,
+    phone: vendor.phone,
+    role: vendor.role,
+  },
+});
   } catch (error) {
     res.status(500).json({
       success: false,
